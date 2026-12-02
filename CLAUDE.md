@@ -41,6 +41,13 @@ npm run serve    # = node scripts/serve.js, 빌드 후 http://localhost:3000 미
 - 사이트 제목·설명은 `scripts/build.js` 상단의 `SITE` 상수에서 바꾼다.
 - 템플릿은 `{{key}}` 자리표시자를 쓰며, 값의 HTML 이스케이프는 `build.js`에서 처리한다. 없는 키를 쓰면 빌드가 실패한다.
 
+## 배포
+
+- GitHub 저장소: `hp3734-hub/my-blog` (공개), 사이트: https://hp3734-hub.github.io/my-blog/
+- `main`에 push하면 `.github/workflows/deploy.yml`이 `node scripts/build.js`로 빌드해 `dist/`를 GitHub Pages에 배포한다. `dist/`는 커밋하지 않는다.
+- 사이트가 `/my-blog/` 하위 경로에서 서비스되므로, 템플릿의 링크·리소스 경로는 항상 `{{root}}` 기준 상대 경로로 쓴다 (`/`로 시작하는 절대 경로 금지).
+- 커밋 작성자 이메일은 GitHub noreply 주소를 쓴다 (저장소 로컬 git 설정).
+
 ## 글 작성 형식
 
 각 마크다운 파일은 맨 위에 front matter를 둔다.
