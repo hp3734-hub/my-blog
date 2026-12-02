@@ -87,10 +87,12 @@ function loadPosts() {
       const { data, body } = parseFrontMatter(fs.readFileSync(filePath, 'utf8'));
       if (data.draft === true) return null;
 
-      const date = String(data.date || m[1]);
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
-        throw new Error(`${file}: date는 YYYY-MM-DD 형식이어야 합니다 (현재: ${date})`);
+      // date: "YYYY-MM-DD" 또는 시각까지 "YYYY-MM-DD HH:MM" (시각은 같은 날 글의 정렬에만 쓴다)
+      const dateTime = String(data.date || m[1]).trim();
+      if (!/^\d{4}-\d{2}-\d{2}( \d{2}:\d{2})?$/.test(dateTime)) {
+        throw new Error(`${file}: date는 YYYY-MM-DD 또는 YYYY-MM-DD HH:MM 형식이어야 합니다 (현재: ${dateTime})`);
       }
+      const date = dateTime.slice(0, 10);
       const tags = Array.isArray(data.tags) ? data.tags : data.tags ? [String(data.tags)] : [];
 
       return {
@@ -101,12 +103,12 @@ function loadPosts() {
         tags,
         minutes: readingMinutes(body),
         html: parse(body),
-        createdAt: fs.statSync(filePath).birthtimeMs,
+        sortKey: dateTime.length === 10 ? `${dateTime} 00:00` : dateTime,
       };
     })
     .filter(Boolean)
-    // 날짜 내림차순. 같은 날짜면 나중에 만든 파일이 먼저.
-    .sort((a, b) => b.date.localeCompare(a.date) || b.createdAt - a.createdAt);
+    // 날짜·시각 내림차순. 완전히 같으면 slug 순으로 고정 (어느 컴퓨터에서 빌드해도 같은 순서)
+    .sort((a, b) => b.sortKey.localeCompare(a.sortKey) || a.slug.localeCompare(b.slug));
 }
 
 /* ---------- 페이지 렌더링 ---------- */
