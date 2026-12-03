@@ -1,0 +1,517 @@
+/* 두배로 — 게임 전용 스타일. 모든 색은 CSS 변수로만 참조한다. */
+
+/* ---------- 색 변수: 라이트 ---------- */
+:root {
+  --bg: #ffffff;
+  --text: #1f2328;
+  --muted: #656d76;
+  --accent: #0969da;
+  --border: #d0d7de;
+  --board-bg: #d9e2ec;
+  --cell-bg: #eef2f7;
+  --overlay-bg: rgb(255 255 255 / 0.85);
+  --button-bg: #0969da;
+  --button-text: #ffffff;
+  --tile-edge: rgb(0 0 0 / 0.12);
+
+  --tile-2-bg: #e8f1fc;     --tile-2-text: #1f2328;
+  --tile-4-bg: #cde3f7;     --tile-4-text: #1f2328;
+  --tile-8-bg: #a6dbe8;     --tile-8-text: #0f2a33;
+  --tile-16-bg: #6cc6cf;    --tile-16-text: #0f2a33;
+  --tile-32-bg: #167a72;    --tile-32-text: #ffffff;
+  --tile-64-bg: #1c6391;    --tile-64-text: #ffffff;
+  --tile-128-bg: #3b5bdb;   --tile-128-text: #ffffff;
+  --tile-256-bg: #5f3dc4;   --tile-256-text: #ffffff;
+  --tile-512-bg: #7b2cbf;   --tile-512-text: #ffffff;
+  --tile-1024-bg: #9c1f8a;  --tile-1024-text: #ffffff;
+  --tile-2048-bg: #b0174f;  --tile-2048-text: #ffffff;
+  --tile-super-bg: #1f2328; --tile-super-text: #ffffff;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+  --space-6: 3rem;
+  --radius: 10px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", "Segoe UI", sans-serif;
+}
+
+/* ---------- 색 변수: 다크 (수동 선택) ---------- */
+[data-theme="dark"] {
+  --bg: #0d1117;
+  --text: #e6edf3;
+  --muted: #8d96a0;
+  --accent: #4493f8;
+  --border: #30363d;
+  --board-bg: #0b0f14;
+  --cell-bg: #161b22;
+  --overlay-bg: rgb(13 17 23 / 0.85);
+  --button-bg: #4493f8;
+  --button-text: #0d1117;
+  --tile-edge: rgb(0 0 0 / 0.25);
+
+  --tile-2-bg: #1e2a38;     --tile-2-text: #e6edf3;
+  --tile-4-bg: #233b55;     --tile-4-text: #e6edf3;
+  --tile-8-bg: #1d4e66;     --tile-8-text: #e6edf3;
+  --tile-16-bg: #16606b;    --tile-16-text: #ffffff;
+  --tile-32-bg: #18796f;    --tile-32-text: #ffffff;
+  --tile-64-bg: #7fd4c8;    --tile-64-text: #0d1117;
+  --tile-128-bg: #9db4ff;   --tile-128-text: #0d1117;
+  --tile-256-bg: #b9a3ff;   --tile-256-text: #0d1117;
+  --tile-512-bg: #d49cf2;   --tile-512-text: #0d1117;
+  --tile-1024-bg: #f09ad8;  --tile-1024-text: #0d1117;
+  --tile-2048-bg: #ff8fb1;  --tile-2048-text: #0d1117;
+  --tile-super-bg: #e6edf3; --tile-super-text: #0d1117;
+}
+
+/* ---------- 색 변수: 다크 (스크립트가 꺼졌을 때 OS 설정) ---------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --bg: #0d1117;
+    --text: #e6edf3;
+    --muted: #8d96a0;
+    --accent: #4493f8;
+    --border: #30363d;
+    --board-bg: #0b0f14;
+    --cell-bg: #161b22;
+    --overlay-bg: rgb(13 17 23 / 0.85);
+    --button-bg: #4493f8;
+    --button-text: #0d1117;
+    --tile-edge: rgb(0 0 0 / 0.25);
+
+    --tile-2-bg: #1e2a38;     --tile-2-text: #e6edf3;
+    --tile-4-bg: #233b55;     --tile-4-text: #e6edf3;
+    --tile-8-bg: #1d4e66;     --tile-8-text: #e6edf3;
+    --tile-16-bg: #16606b;    --tile-16-text: #ffffff;
+    --tile-32-bg: #18796f;    --tile-32-text: #ffffff;
+    --tile-64-bg: #7fd4c8;    --tile-64-text: #0d1117;
+    --tile-128-bg: #9db4ff;   --tile-128-text: #0d1117;
+    --tile-256-bg: #b9a3ff;   --tile-256-text: #0d1117;
+    --tile-512-bg: #d49cf2;   --tile-512-text: #0d1117;
+    --tile-1024-bg: #f09ad8;  --tile-1024-text: #0d1117;
+    --tile-2048-bg: #ff8fb1;  --tile-2048-text: #0d1117;
+    --tile-super-bg: #e6edf3; --tile-super-text: #0d1117;
+  }
+}
+
+/* ---------- 기본 ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+
+a {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 본문 폭: 최대 28rem, 좌우 여백 최소 1rem */
+.page {
+  width: 100%;
+  max-width: calc(28rem + 2 * max(1rem, env(safe-area-inset-left)));
+  margin: 0 auto;
+  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-right: max(1rem, env(safe-area-inset-right));
+}
+
+/* ---------- 헤더 ---------- */
+.site-header {
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-2);
+  padding-bottom: var(--space-2);
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.back-link:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  color: var(--accent);
+}
+
+/* 라이트에서는 달(다크로 전환), 다크에서는 해(라이트로 전환) */
+.icon-sun {
+  display: none;
+}
+
+[data-theme="dark"] .icon-sun {
+  display: block;
+}
+
+[data-theme="dark"] .icon-moon {
+  display: none;
+}
+
+/* ---------- 제목·점수판 ---------- */
+.game-title {
+  margin: var(--space-4) 0 var(--space-1);
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.game-intro {
+  margin: 0 0 var(--space-3);
+  color: var(--muted);
+}
+
+.scoreboard {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.score-box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 5.5rem;
+  min-height: 44px;
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--cell-bg);
+}
+
+.score-label {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.3;
+}
+
+.score-value {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 점수 증가량(+16): 점수 상자 아래에서 위로 떠오르며 사라짐 */
+.score-delta-layer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.score-delta {
+  position: absolute;
+  left: var(--space-3);
+  bottom: -0.25rem;
+  color: var(--accent);
+  font-size: 0.875rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  animation: score-float 500ms ease-out forwards;
+}
+
+@keyframes score-float {
+  from {
+    opacity: 1;
+    translate: 0 0;
+  }
+  to {
+    opacity: 0;
+    translate: 0 -0.5rem;
+  }
+}
+
+.new-game,
+.message-button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--button-bg);
+  border-radius: var(--radius);
+  background: var(--button-bg);
+  color: var(--button-text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.new-game {
+  margin-left: auto;
+}
+
+.message-button.is-secondary {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border);
+}
+
+/* ---------- 게임판 ---------- */
+.board {
+  --gap: clamp(6px, 2.5vw, 12px);
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: var(--gap);
+  width: min(100%, 28rem);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  padding: var(--gap);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) + 4px);
+  background: var(--board-bg);
+  container-type: inline-size;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  overscroll-behavior: contain;
+}
+
+.cell {
+  border-radius: var(--radius);
+  background: var(--cell-bg);
+}
+
+/* 타일 레이어는 칸 영역과 똑같은 크기로 겹친다 */
+.tile-layer {
+  position: absolute;
+  inset: var(--gap);
+}
+
+.tile {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc((100% - 3 * var(--gap)) / 4);
+  height: calc((100% - 3 * var(--gap)) / 4);
+  border-radius: var(--radius);
+  background: var(--tile-2-bg);
+  color: var(--tile-2-text);
+  box-shadow: inset 0 -3px 0 var(--tile-edge);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  /* 컨테이너 쿼리 미지원 브라우저용 대체값을 먼저 둔다 */
+  font-size: 1.5rem;
+  font-size: 11cqi;
+  transform: translate(calc(var(--col) * (100% + var(--gap))), calc(var(--row) * (100% + var(--gap))));
+  transition: transform 110ms ease-out;
+  z-index: 1;
+}
+
+.tile.digits-3 {
+  font-size: 1.25rem;
+  font-size: 9cqi;
+}
+
+.tile.digits-4 {
+  font-size: 1rem;
+  font-size: 7cqi;
+}
+
+.tile.digits-5 {
+  font-size: 0.875rem;
+  font-size: 5.5cqi;
+}
+
+.tile[data-value="2"] { background: var(--tile-2-bg); color: var(--tile-2-text); }
+.tile[data-value="4"] { background: var(--tile-4-bg); color: var(--tile-4-text); }
+.tile[data-value="8"] { background: var(--tile-8-bg); color: var(--tile-8-text); }
+.tile[data-value="16"] { background: var(--tile-16-bg); color: var(--tile-16-text); }
+.tile[data-value="32"] { background: var(--tile-32-bg); color: var(--tile-32-text); }
+.tile[data-value="64"] { background: var(--tile-64-bg); color: var(--tile-64-text); }
+.tile[data-value="128"] { background: var(--tile-128-bg); color: var(--tile-128-text); }
+.tile[data-value="256"] { background: var(--tile-256-bg); color: var(--tile-256-text); }
+.tile[data-value="512"] { background: var(--tile-512-bg); color: var(--tile-512-text); }
+.tile[data-value="1024"] { background: var(--tile-1024-bg); color: var(--tile-1024-text); }
+.tile[data-value="2048"] { background: var(--tile-2048-bg); color: var(--tile-2048-text); }
+.tile.tile-super { background: var(--tile-super-bg); color: var(--tile-super-text); }
+
+/* 합쳐지러 가는 원본은 결과 타일 아래에 깔린다 */
+.tile.tile-leaving {
+  z-index: 0;
+}
+
+/* 합쳐진 결과: 이동이 끝날 때(90ms)까지 숨겼다가 살짝 튀어 오른다.
+   위치는 transform이 맡으므로 크기 변화는 별도 scale 속성으로 준다. */
+.tile.tile-merged {
+  z-index: 2;
+  animation:
+    tile-hide 0s linear 90ms 1 backwards,
+    tile-pop 140ms ease-out 90ms 1 backwards;
+}
+
+.tile.tile-new {
+  animation: tile-appear 120ms ease-out 90ms 1 backwards;
+}
+
+@keyframes tile-hide {
+  from,
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes tile-pop {
+  0% {
+    scale: 1;
+  }
+  50% {
+    scale: 1.12;
+  }
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes tile-appear {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+/* ---------- 알림 오버레이 ---------- */
+.board-message {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: inherit;
+  background: var(--overlay-bg);
+  text-align: center;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.board-message[hidden] {
+  display: none;
+}
+
+.message-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.message-text {
+  margin: 0;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.message-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+/* ---------- 도움말 ---------- */
+.help {
+  margin: var(--space-3) 0 var(--space-5);
+  color: var(--muted);
+  font-size: 0.9375rem;
+  text-align: center;
+}
+
+/* ---------- 넓은 화면 ---------- */
+@media (min-width: 48rem) {
+  .game-title {
+    margin-top: var(--space-5);
+    font-size: 2.25rem;
+  }
+}
+
+/* ---------- 동작 줄이기 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .tile.tile-merged,
+  .tile.tile-new {
+    transition: none;
+    animation: none;
+  }
+
+  .score-delta {
+    animation: none;
+  }
+}

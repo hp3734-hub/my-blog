@@ -76,7 +76,8 @@ function watch() {
       safeBuild();
     }, 100);
   };
-  for (const dir of ['posts', 'src']) {
+  for (const dir of ['posts', 'src', 'apps']) {
+    if (!fs.existsSync(path.join(ROOT, dir))) continue;
     try {
       fs.watch(path.join(ROOT, dir), { recursive: true }, rebuild);
     } catch (err) {

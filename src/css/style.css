@@ -214,6 +214,89 @@ a {
   color: var(--muted);
 }
 
+.section-title {
+  margin: var(--space-5) 0 var(--space-3);
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- 만든 것 (웹앱 카드) ---------- */
+
+.app-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media (min-width: 600px) {
+  .app-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.app-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: border-color 0.15s ease;
+}
+
+.app-card:hover,
+.app-card:focus-within {
+  border-color: var(--accent);
+}
+
+.app-link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--space-3);
+  color: inherit;
+  text-decoration: none;
+}
+
+.app-preview {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  margin-bottom: var(--space-3);
+  border-radius: calc(var(--radius) - 2px);
+  background: var(--code-bg);
+}
+
+.app-title {
+  margin: 0 0 var(--space-1);
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+
+.app-link:hover .app-title {
+  color: var(--accent);
+}
+
+.app-desc {
+  margin: 0 0 var(--space-2);
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.app-cta {
+  margin-top: auto;
+  color: var(--accent);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* ---------- 글 목록 ---------- */
+
 .post-list {
   list-style: none;
   margin: 0;

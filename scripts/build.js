@@ -13,6 +13,10 @@ const ROOT = path.resolve(__dirname, '..');
 const POSTS_DIR = path.join(ROOT, 'posts');
 const SRC_DIR = path.join(ROOT, 'src');
 const DIST_DIR = path.join(ROOT, 'dist');
+const APPS_DIR = path.join(ROOT, 'apps');
+
+// 웹앱 폴더에서 배포하지 않을 개발용 파일·폴더 (각 앱 폴더 바로 아래 기준)
+const APP_EXCLUDE = new Set(['briefs', 'test', 'spec.md', 'review.md', 'app.json']);
 
 const SITE = {
   title: '나의 블로그',
@@ -111,6 +115,45 @@ function loadPosts() {
     .sort((a, b) => b.sortKey.localeCompare(a.sortKey) || a.slug.localeCompare(b.slug));
 }
 
+/* ---------- 웹앱 불러오기 ---------- */
+
+// apps/{앱이름}/app.json이 있는 폴더만 메인 페이지 카드로 보여 준다.
+function loadApps() {
+  if (!fs.existsSync(APPS_DIR)) return [];
+
+  return fs.readdirSync(APPS_DIR, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => {
+      const manifest = path.join(APPS_DIR, entry.name, 'app.json');
+      if (!fs.existsSync(manifest)) return null;
+      if (!/^[a-z0-9][a-z0-9-]*$/.test(entry.name)) {
+        throw new Error(`apps/${entry.name}: 폴더 이름은 영문 소문자·숫자·하이픈만 쓸 수 있습니다`);
+      }
+      let data;
+      try {
+        data = JSON.parse(fs.readFileSync(manifest, 'utf8'));
+      } catch (err) {
+        throw new Error(`apps/${entry.name}/app.json을 읽을 수 없습니다: ${err.message}`);
+      }
+      if (!data.title) throw new Error(`apps/${entry.name}/app.json: title이 필요합니다`);
+      return { slug: entry.name, order: Number(data.order) || 0, ...data };
+    })
+    .filter(Boolean)
+    .sort((a, b) => a.order - b.order || a.slug.localeCompare(b.slug));
+}
+
+// 앱 폴더를 dist/apps/로 복사한다. 개발용 파일은 거른다.
+function copyApps() {
+  if (!fs.existsSync(APPS_DIR)) return;
+  fs.cpSync(APPS_DIR, path.join(DIST_DIR, 'apps'), {
+    recursive: true,
+    filter: (src) => {
+      const parts = path.relative(APPS_DIR, src).split(path.sep);
+      return !(parts.length >= 2 && APP_EXCLUDE.has(parts[1]));
+    },
+  });
+}
+
 /* ---------- 페이지 렌더링 ---------- */
 
 function renderTags(tags) {
@@ -134,11 +177,39 @@ function renderPostItem(post) {
   const desc = post.description ? `<p class="post-item-desc">${escapeHtml(post.description)}</p>` : '';
   return `<li class="post-item">
   <a class="post-link" href="posts/${post.slug}.html">
-    <h2 class="post-item-title">${escapeHtml(post.title)}</h2>
+    <h3 class="post-item-title">${escapeHtml(post.title)}</h3>
     ${desc}
     <p class="post-meta"><time datetime="${post.date}">${formatDate(post.date)}</time> · ${post.minutes}분</p>
   </a>
 </li>`;
+}
+
+function renderAppCard(app) {
+  const href = `apps/${app.slug}/index.html`;
+  const preview = app.preview
+    ? `<img class="app-preview" src="apps/${app.slug}/${escapeHtml(app.preview)}" alt="${escapeHtml(app.previewAlt || '')}"` +
+      `${app.previewWidth ? ` width="${Number(app.previewWidth)}"` : ''}` +
+      `${app.previewHeight ? ` height="${Number(app.previewHeight)}"` : ''} loading="lazy">`
+    : '';
+  const desc = app.description ? `<p class="app-desc">${escapeHtml(app.description)}</p>` : '';
+  return `<li class="app-card">
+  <a class="app-link" href="${href}">
+    ${preview}
+    <h3 class="app-title">${escapeHtml(app.title)}</h3>
+    ${desc}
+    <span class="app-cta">플레이하기 →</span>
+  </a>
+</li>`;
+}
+
+function renderAppsSection(apps) {
+  if (!apps.length) return '';
+  return `<section class="apps" aria-labelledby="apps-title">
+  <h2 class="section-title" id="apps-title">만든 것</h2>
+  <ul class="app-list">
+${apps.map(renderAppCard).join('\n')}
+  </ul>
+</section>`;
 }
 
 /* ---------- 빌드 ---------- */
@@ -151,11 +222,13 @@ function build() {
 
   // 글을 먼저 다 읽고 변환한다. 여기서 실패하면 기존 dist/는 그대로 남는다.
   const posts = loadPosts();
+  const apps = loadApps();
 
   fs.rmSync(DIST_DIR, { recursive: true, force: true });
   fs.mkdirSync(path.join(DIST_DIR, 'posts'), { recursive: true });
   fs.cpSync(path.join(SRC_DIR, 'css'), path.join(DIST_DIR, 'css'), { recursive: true });
   fs.cpSync(path.join(SRC_DIR, 'js'), path.join(DIST_DIR, 'js'), { recursive: true });
+  copyApps();
 
   for (const post of posts) {
     const root = '../';
@@ -183,6 +256,7 @@ function build() {
   const indexContent = render(indexTemplate, {
     siteTitle: escapeHtml(SITE.title),
     siteDescription: escapeHtml(SITE.description),
+    apps: renderAppsSection(apps),
     posts: list,
   });
   fs.writeFileSync(
@@ -190,7 +264,7 @@ function build() {
     renderPage(layout, { title: SITE.title, description: SITE.description, root: './', content: indexContent }),
   );
 
-  console.log(`빌드 완료: 글 ${posts.length}개 → dist/ (${Date.now() - started}ms)`);
+  console.log(`빌드 완료: 글 ${posts.length}개, 웹앱 ${apps.length}개 → dist/ (${Date.now() - started}ms)`);
 }
 
 if (require.main === module) {

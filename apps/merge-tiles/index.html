@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>두배로 — 숫자 타일 합치기 퍼즐</title>
+  <meta name="description" content="방향키나 스와이프로 같은 숫자 타일을 합쳐 2048을 만드는 퍼즐">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    // 깜빡임 방지: CSS보다 먼저 테마를 정한다 (블로그와 같은 theme 키)
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="page header-inner">
+      <a class="back-link" href="../../index.html">← 블로그로</a>
+      <button class="theme-toggle" type="button" aria-label="다크 모드로 전환">
+        <svg class="icon icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <svg class="icon icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+          </g>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="page" id="main">
+    <h1 class="game-title">두배로</h1>
+    <p class="game-intro">같은 숫자를 밀어 붙여 2048을 만드세요.</p>
+
+    <section class="scoreboard" aria-label="점수판">
+      <div class="score-box">
+        <span class="score-label" id="score-label">점수</span>
+        <output class="score-value" id="score" aria-labelledby="score-label">0</output>
+        <span class="score-delta-layer" aria-hidden="true"></span>
+      </div>
+      <div class="score-box">
+        <span class="score-label" id="best-label">최고</span>
+        <output class="score-value" id="best" aria-labelledby="best-label">0</output>
+      </div>
+      <button type="button" class="new-game" aria-label="새 게임 시작">새 게임</button>
+    </section>
+
+    <div class="board" role="group" aria-label="게임판, 4×4" aria-describedby="help" tabindex="-1">
+      <div class="cell" aria-hidden="true"></div>
+      <div class="cell" aria-hidden="true"></div>
+      <div class="cell" aria-hidden="true"></div>
+      <div class="cell" aria-hidden="true"></div>
+      <div class="cell" aria-hidden="true"></div>
+      <div class="cell" aria-hidden="true"></div>
+      <div class="cell" aria-hidden="true"></div>
+      <div class="cell" aria-hidden="true"></div>
+      <div class="cell" aria-hidden="true"></div>
+      <div class="cell" aria-hidden="true"></div>
+      <div class="cell" aria-hidden="true"></div>
+      <div class="cell" aria-hidden="true"></div>
+      <div class="cell" aria-hidden="true"></div>
+      <div class="cell" aria-hidden="true"></div>
+      <div class="cell" aria-hidden="true"></div>
+      <div class="cell" aria-hidden="true"></div>
+      <div class="tile-layer"></div>
+      <div class="board-message" role="dialog" aria-labelledby="message-title" aria-describedby="message-text" hidden>
+        <p class="message-title" id="message-title"></p>
+        <p class="message-text" id="message-text"></p>
+        <div class="message-actions"></div>
+      </div>
+    </div>
+
+    <p class="help" id="help">조작: 방향키·WASD / 화면을 밀기</p>
+
+    <p class="visually-hidden" aria-live="polite" id="status-live"></p>
+    <p class="visually-hidden" aria-live="assertive" id="alert-live"></p>
+  </main>
+
+  <noscript><p class="page help">이 게임은 자바스크립트가 필요합니다.</p></noscript>
+</body>
+</html>

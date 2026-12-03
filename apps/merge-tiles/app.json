@@ -1,0 +1,9 @@
+{
+  "title": "두배로",
+  "description": "같은 숫자 타일을 밀어 합쳐 2048을 만드는 퍼즐. 방향키와 스와이프를 지원해요.",
+  "preview": "preview.svg",
+  "previewAlt": "두배로 게임판 미리보기: 4×4 격자에 숫자 타일들",
+  "previewWidth": 320,
+  "previewHeight": 320,
+  "order": 1
+}
