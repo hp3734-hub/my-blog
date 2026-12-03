@@ -36,8 +36,12 @@ function slugify(text) {
 }
 
 // javascript: 등 위험한 스킴은 막는다. (url은 이미 이스케이프된 상태)
+// 브라우저는 URL을 해석할 때 제어 문자·공백(U+0000~U+0020, U+007F)을 떼어 내므로
+// 스킴 검사도 그 문자들을 지운 뒤에 한다. 제어 문자는 결과에서도 뺀다.
+// (U+0000은 parseInline이 입력에서 미리 지우고 자리표시자로만 쓴다)
 function safeUrl(url) {
-  return /^\s*(javascript|vbscript|data):/i.test(url) ? '#' : url;
+  const cleaned = String(url).replace(/[\u0001-\u001f\u007f]/g, '');
+  return /^(javascript|vbscript|data):/i.test(cleaned.replace(/\s/g, '')) ? '#' : cleaned;
 }
 
 function indentWidth(whitespace) {
@@ -48,6 +52,8 @@ function indentWidth(whitespace) {
 
 function parseInline(text) {
   // 완성된 HTML 조각은 자리표시자(\u0000n\u0000)로 빼 두어 이후 규칙이 건드리지 못하게 한다.
+  // 원문의 U+0000은 자리표시자와 헷갈리지 않도록 지운다
+  text = String(text).replace(/\u0000/g, '');
   const tokens = [];
   const stash = (html) => `\u0000${tokens.push(html) - 1}\u0000`;
 
