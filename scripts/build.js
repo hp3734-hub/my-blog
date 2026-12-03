@@ -197,7 +197,7 @@ function renderAppCard(app) {
     ${preview}
     <h3 class="app-title">${escapeHtml(app.title)}</h3>
     ${desc}
-    <span class="app-cta">플레이하기 →</span>
+    <span class="app-cta">${escapeHtml(app.cta || '플레이하기 →')}</span>
   </a>
 </li>`;
 }

@@ -26,7 +26,7 @@
 - `npm run build`: `posts/*.md` → `dist/` 생성. `npm run serve`: 빌드 후 http://localhost:3000 미리보기. `npm install` 불필요(의존성 없음, Node.js 내장 모듈만 사용).
 - 구조: `posts/`(글), `src/templates/`(layout·post·index 틀), `src/css/style.css`, `src/js/theme.js`, `scripts/`(build·markdown·serve).
 - 메인 페이지는 `src/templates/index.html`과 `scripts/build.js`가 만든다. `dist/`는 빌드 결과물이라 직접 고치지 않고 커밋하지 않는다.
-- 빌드는 `apps/`를 `dist/apps/`로 복사한다(`briefs/`·`test/`·`spec.md`·`review.md`·`app.json` 제외). 메인 페이지 카드는 각 앱의 `app.json`(title, description, preview, previewAlt, order)으로 만든다.
+- 빌드는 `apps/`를 `dist/apps/`로 복사한다(`briefs/`·`test/`·`spec.md`·`review.md`·`app.json` 제외). 메인 페이지 카드는 각 앱의 `app.json`(title, description, preview, previewAlt, order, 선택 `cta` 버튼 문구)으로 만든다.
 - 배포: `main`에 push하면 `.github/workflows/deploy.yml`이 GitHub Pages(https://hp3734-hub.github.io/my-blog/)에 배포한다.
 - 사이트가 `/my-blog/` 하위 경로에서 서비스되므로 링크·리소스는 상대 경로로 쓴다(템플릿은 `{{root}}` 기준, `/`로 시작하는 절대 경로 금지).
 - 글 파일명은 `YYYY-MM-DD-slug.md`, 맨 위에 front matter(`title`, `date`, `description`, `tags`, `draft`). 같은 날 글은 `date: 2026-12-02 18:00`처럼 시각으로 순서를 정한다.

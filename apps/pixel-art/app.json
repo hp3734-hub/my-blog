@@ -1,0 +1,10 @@
+{
+  "title": "도트 공방",
+  "description": "16×16 칸에 점을 찍어 픽셀 아트를 그리고 PNG로 저장하는 에디터. 마우스·터치·키보드로 그릴 수 있어요.",
+  "preview": "preview.svg",
+  "previewAlt": "도트 공방 미리보기: 체커보드 위에 16×16 픽셀로 그린 작은 화분",
+  "previewWidth": 320,
+  "previewHeight": 320,
+  "order": 2,
+  "cta": "그려 보기 →"
+}

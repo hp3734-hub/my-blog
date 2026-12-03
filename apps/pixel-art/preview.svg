@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" shape-rendering="crispEdges" role="img" aria-label="도트 공방 미리보기: 체커보드 위에 16×16 픽셀로 그린 작은 화분">
+  <title>도트 공방 미리보기: 체커보드 위에 16×16 픽셀로 그린 작은 화분</title>
+  <defs>
+    <!-- 투명 칸 체커보드: 칸 하나(20px)를 2×2로 나눔 -->
+    <pattern id="checker" width="20" height="20" patternUnits="userSpaceOnUse">
+      <rect width="20" height="20" fill="#ffffff"/>
+      <rect width="10" height="10" fill="#e6e8eb"/>
+      <rect x="10" y="10" width="10" height="10" fill="#e6e8eb"/>
+    </pattern>
+    <!-- 옅은 격자선 -->
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0V20H0" fill="none" stroke="#1f2328" stroke-opacity="0.12" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="320" height="320" fill="url(#checker)"/>
+  <g fill="#f08bb8">
+    <rect x="140" y="20" width="20" height="20"/>
+    <rect x="160" y="20" width="20" height="20"/>
+    <rect x="120" y="40" width="20" height="20"/>
+    <rect x="180" y="40" width="20" height="20"/>
+    <rect x="120" y="60" width="20" height="20"/>
+    <rect x="180" y="60" width="20" height="20"/>
+    <rect x="140" y="80" width="20" height="20"/>
+    <rect x="160" y="80" width="20" height="20"/>
+  </g>
+  <g fill="#f7dc5c">
+    <rect x="140" y="40" width="20" height="20"/>
+    <rect x="160" y="40" width="20" height="20"/>
+    <rect x="140" y="60" width="20" height="20"/>
+    <rect x="160" y="60" width="20" height="20"/>
+  </g>
+  <g fill="#2f8f4e">
+    <rect x="140" y="100" width="20" height="20"/>
+    <rect x="140" y="120" width="20" height="20"/>
+    <rect x="140" y="140" width="20" height="20"/>
+    <rect x="140" y="160" width="20" height="20"/>
+    <rect x="140" y="180" width="20" height="20"/>
+    <rect x="120" y="160" width="20" height="20"/>
+    <rect x="180" y="140" width="20" height="20"/>
+  </g>
+  <g fill="#9bd45b">
+    <rect x="80" y="120" width="20" height="20"/>
+    <rect x="100" y="120" width="20" height="20"/>
+    <rect x="100" y="140" width="20" height="20"/>
+    <rect x="120" y="140" width="20" height="20"/>
+    <rect x="180" y="120" width="20" height="20"/>
+    <rect x="200" y="120" width="20" height="20"/>
+    <rect x="200" y="100" width="20" height="20"/>
+    <rect x="220" y="100" width="20" height="20"/>
+    <rect x="160" y="140" width="20" height="20"/>
+  </g>
+  <g fill="#7a4b2a">
+    <rect x="80" y="200" width="20" height="20"/>
+    <rect x="100" y="200" width="20" height="20"/>
+    <rect x="120" y="200" width="20" height="20"/>
+    <rect x="140" y="200" width="20" height="20"/>
+    <rect x="160" y="200" width="20" height="20"/>
+    <rect x="180" y="200" width="20" height="20"/>
+    <rect x="200" y="200" width="20" height="20"/>
+    <rect x="220" y="200" width="20" height="20"/>
+    <rect x="100" y="240" width="20" height="20"/>
+    <rect x="120" y="240" width="20" height="20"/>
+    <rect x="140" y="240" width="20" height="20"/>
+    <rect x="160" y="240" width="20" height="20"/>
+    <rect x="180" y="240" width="20" height="20"/>
+    <rect x="200" y="240" width="20" height="20"/>
+    <rect x="100" y="260" width="20" height="20"/>
+    <rect x="120" y="260" width="20" height="20"/>
+    <rect x="140" y="260" width="20" height="20"/>
+    <rect x="160" y="260" width="20" height="20"/>
+    <rect x="180" y="260" width="20" height="20"/>
+    <rect x="200" y="260" width="20" height="20"/>
+    <rect x="120" y="280" width="20" height="20"/>
+    <rect x="140" y="280" width="20" height="20"/>
+    <rect x="160" y="280" width="20" height="20"/>
+    <rect x="180" y="280" width="20" height="20"/>
+  </g>
+  <g fill="#b23a3a">
+    <rect x="80" y="220" width="20" height="20"/>
+    <rect x="100" y="220" width="20" height="20"/>
+    <rect x="120" y="220" width="20" height="20"/>
+    <rect x="140" y="220" width="20" height="20"/>
+    <rect x="160" y="220" width="20" height="20"/>
+    <rect x="180" y="220" width="20" height="20"/>
+    <rect x="200" y="220" width="20" height="20"/>
+    <rect x="220" y="220" width="20" height="20"/>
+  </g>
+  <g fill="#1b1b24">
+    <rect x="120" y="200" width="20" height="20"/>
+    <rect x="140" y="200" width="20" height="20"/>
+    <rect x="160" y="200" width="20" height="20"/>
+    <rect x="180" y="200" width="20" height="20"/>
+  </g>
+  <g fill="#f2a33a">
+    <rect x="120" y="240" width="20" height="20"/>
+    <rect x="120" y="260" width="20" height="20"/>
+  </g>
+  <rect width="320" height="320" fill="url(#grid)"/>
+</svg>

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>도트 공방 — 16×16 픽셀 아트 에디터</title>
+  <meta name="description" content="16×16 칸에 점을 찍어 픽셀 아트를 그리고 PNG로 저장하는 에디터">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    // 깜빡임 방지: CSS보다 먼저 테마를 정한다 (블로그와 같은 theme 키)
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="editor.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="page header-inner">
+      <a class="back-link" href="../../index.html">← 블로그로</a>
+      <button class="theme-toggle" type="button" aria-label="다크 모드로 전환">
+        <svg class="icon icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <svg class="icon icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+          </g>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="page" id="main">
+    <h1 class="app-title">도트 공방</h1>
+    <p class="app-intro">16×16 칸에 점을 찍어 그리고 PNG로 저장하세요.</p>
+
+    <div class="editor">
+      <div class="canvas-area">
+        <canvas class="art-canvas" width="512" height="512" tabindex="0" role="application"
+          aria-label="그림판, 16×16 칸" aria-roledescription="픽셀 그림판"
+          aria-describedby="help cursor-live">이 에디터는 캔버스를 지원하는 브라우저가 필요합니다.</canvas>
+      </div>
+
+      <div class="panel">
+        <div class="toolbar" role="toolbar" aria-label="도구">
+          <button type="button" class="tool" data-tool="pen" aria-pressed="true" aria-keyshortcuts="B">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19l-5 1zM14 6l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            <span class="tool-label">펜</span>
+          </button>
+          <button type="button" class="tool" data-tool="eraser" aria-pressed="false" aria-keyshortcuts="E">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 20h12M4 15l9-9 6 6-8 8H8l-4-4zM9 10l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+            <span class="tool-label">지우개</span>
+          </button>
+          <button type="button" class="tool" data-tool="fill" aria-pressed="false" aria-keyshortcuts="G">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M11 3l8 8-7 7-8-8 7-7zM4 10h15M20 15s2 2.5 2 4a2 2 0 0 1-4 0c0-1.5 2-4 2-4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            <span class="tool-label">채우기</span>
+          </button>
+          <button type="button" class="tool" data-tool="picker" aria-pressed="false" aria-keyshortcuts="I">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M14 4l6 6M17 7l-11 11-3 1 1-3 11-11M15 3l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+            <span class="tool-label">스포이트</span>
+          </button>
+          <button type="button" class="tool tool-action" data-action="undo" aria-label="실행 취소 (Ctrl+Z)" aria-keyshortcuts="Control+Z Meta+Z" disabled>
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+            <span class="tool-label tool-label-desktop" aria-hidden="true">취소</span>
+          </button>
+          <button type="button" class="tool tool-action" data-action="redo" aria-label="다시 실행 (Ctrl+Shift+Z)" aria-keyshortcuts="Control+Shift+Z Meta+Shift+Z Control+Y" disabled>
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 14l5-5-5-5M20 9H10a6 6 0 0 0 0 12h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+            <span class="tool-label tool-label-desktop" aria-hidden="true">다시</span>
+          </button>
+        </div>
+
+        <div class="current-color">
+          <span class="current-swatch" aria-hidden="true"></span>
+          <p class="current-text" id="current-text">현재 색 · 먹색 <code>#1b1b24</code></p>
+        </div>
+
+        <div class="palette" role="group" aria-label="색상 팔레트">
+          <!-- 기본 16색 버튼은 main.js가 PALETTE로 만든다 -->
+          <label class="swatch swatch-custom">
+            <input class="color-input visually-hidden" type="color" value="#1b1b24" aria-label="사용자 색 고르기">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+            <span class="swatch-custom-label" aria-hidden="true">색 고르기</span>
+          </label>
+        </div>
+
+        <div class="recent-row" hidden>
+          <span class="recent-title" id="recent-title">최근</span>
+          <div class="recent-colors" role="group" aria-label="최근 사용자 색"></div>
+        </div>
+
+        <fieldset class="scale-picker">
+          <legend>저장 크기</legend>
+          <label class="scale-option"><input type="radio" name="scale" value="1"><span>1× <small>16px</small></span></label>
+          <label class="scale-option"><input type="radio" name="scale" value="8"><span>8× <small>128px</small></span></label>
+          <label class="scale-option"><input type="radio" name="scale" value="16" checked><span>16× <small>256px</small></span></label>
+          <label class="scale-option"><input type="radio" name="scale" value="32"><span>32× <small>512px</small></span></label>
+        </fieldset>
+
+        <div class="actions">
+          <button type="button" class="button button-primary save-button">PNG로 저장</button>
+          <button type="button" class="button grid-toggle" aria-pressed="true">격자선</button>
+          <button type="button" class="button button-danger clear-button">전체 지우기</button>
+        </div>
+
+        <figure class="export-result" hidden>
+          <img class="export-image" alt="" width="128" height="128">
+          <figcaption>다운로드가 안 되면 이미지를 길게 눌러(또는 오른쪽 클릭해) 저장하세요.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <p class="help" id="help">칠하기: 클릭·탭·드래그 / 오른쪽 버튼: 지우개 / 단축키: B 펜 · E 지우개 · G 채우기 · I 스포이트 · X 펜↔지우개 · [ ] 색 바꾸기 · Ctrl+Z 실행 취소 · 그림판에서 방향키로 이동, Space로 칠하기, Shift+방향키로 선 긋기</p>
+
+    <p class="visually-hidden" aria-live="polite" id="status-live"></p>
+    <p class="visually-hidden" aria-live="polite" id="cursor-live"></p>
+
+    <dialog class="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+      <form method="dialog">
+        <h2 class="confirm-title" id="confirm-title">그림을 모두 지울까요?</h2>
+        <p class="confirm-text" id="confirm-text">실행 취소로 되돌릴 수 있어요.</p>
+        <div class="confirm-actions">
+          <button type="submit" class="button button-danger" value="clear">지우기</button>
+          <button type="submit" class="button" value="cancel" autofocus>취소</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+
+  <noscript><p class="page help">이 에디터는 자바스크립트가 필요합니다.</p></noscript>
+</body>
+</html>
